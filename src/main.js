@@ -38,7 +38,7 @@ async function iniciar() {
   ]);
 
   const poner = (id, t) => { $(id).textContent = t; };
-  poner('t-titulo', m.titulo); poner('abrir', m.abrir); poner('t-camino', m.camino); poner('t-cartas', m.cartas_titulo); poner('t-ayuda', m.cartas_ayuda); poner('t-final', m.final); poner('t-final-pie', m.final_pie.replace('{tiempo}', juntos(m.desde))); poner('t-cancion', m.cancion.titulo); poner('t-cancion-ayuda', m.cancion.ayuda); $('youtube').href = `https://www.youtube.com/watch?v=${m.cancion.youtube}`; poner('latir', m.final_ayuda);
+  poner('t-titulo', m.titulo); poner('abrir', m.abrir); poner('t-camino', m.camino); poner('t-cartas', m.cartas_titulo); poner('t-ayuda', m.cartas_ayuda); poner('t-final', m.final); poner('t-final-pie', m.final_pie.replace('{tiempo}', juntos(m.desde))); poner('t-cancion', m.cancion.titulo); poner('t-cancion-ayuda', m.cancion.ayuda); poner('latir', m.final_ayuda);
 
   const chico = Math.min(innerWidth, innerHeight) < 600;
   const render = new THREE.WebGLRenderer({ canvas: $('lienzo'), antialias: true, powerPreference: 'high-performance' });
