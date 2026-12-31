@@ -9,14 +9,21 @@ export function crearCancion(id, caja, alCambiar) {
   f.src = `${ORIGEN}/embed/${encodeURIComponent(id)}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
   const decir = (d) => f.contentWindow?.postMessage(JSON.stringify({ id: 1, channel: 'widget', ...d }), ORIGEN);
   const orden = (func, args = []) => decir({ event: 'command', func, args });
-  let suena = false, intentos = 0;
+  let suena = false, intentos = 0, estado = -1;
+  const poner = (x) => { if (x !== suena) { suena = x; alCambiar(x); } };
   f.onload = () => { const t = setInterval(() => { decir({ event: 'listening' }); if (++intentos > 12) clearInterval(t); }, 500); };
   addEventListener('message', (e) => {
     if (e.origin !== ORIGEN || e.source !== f.contentWindow) return;
     let d; try { d = JSON.parse(e.data); } catch { return; }
     const p = d.event === 'onStateChange' ? d.info : d.info?.playerState; if (typeof p !== 'number') return;
-    const ahora = p === 1 || (p === 3 && suena); if (ahora !== suena) { suena = ahora; alCambiar(suena, p); }
+    if (p === estado) return; estado = p;
+    // -1 y 3 aparecen durante el anuncio previo y las cargas: no cuentan como pausa.
+    if (p === 1) poner(true); else if (p === 0 || p === 2) poner(false);
   });
+  // Al tocar el reproductor la pagina pierde el foco: desde ahi puede sonar un anuncio, que YouTube no avisa.
+  addEventListener('blur', () => setTimeout(() => { if (document.activeElement === f && estado !== 0 && estado !== 2 && estado !== 1) poner(true); }));
   caja.append(f);
-  return { pausar: () => orden('pauseVideo'), silenciar: (si) => orden(si ? 'mute' : 'unMute'), get suena() { return suena; } };
+  // Un anuncio no obedece a la pausa: en ese caso se vuelve a cargar el reproductor.
+  const pausar = () => { if (estado === 1) orden('pauseVideo'); else { f.blur(); estado = -1; intentos = 0; f.src = f.src; } poner(false); };
+  return { pausar, silenciar: (si) => orden(si ? 'mute' : 'unMute'), get suena() { return suena; } };
 }

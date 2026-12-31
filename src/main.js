@@ -316,7 +316,10 @@ async function iniciar() {
     if (!estado.abierto) return rayo.intersectObject(sobre.grupo, true).length ? 'sobre' : null;
     const s = estado.s; if (!estado.listo) return null;
     if (s > S_FINAL - 0.1) { const y = rayo.ray.at((corazon.position.z - cam.position.z) / rayo.ray.direction.z, v1).sub(corazon.position); return y.length() < corazon.scale.x * 1.1 ? 'corazon' : null; }
-    const h = rayo.intersectObjects([...fotos, ...cartas].filter((p) => p.visible && p.position.y > 1), false).filter((x) => x.distance < 17)[0]; return h ? h.object : null;
+    const h = rayo.intersectObjects([...fotos, ...cartas].filter((p) => p.visible && p.position.y > 1), false).filter((x) => x.distance < 17)[0]; if (h) return h.object;
+    // Si el dedo cae en el hueco entre dos cartas, vale la que este mas al frente.
+    if (enCartas() && !estado.foco && Math.abs(pt.x) < 0.75 && Math.abs(pt.y) < 0.45) return cartas.filter((p) => p.visible && p.position.y > 1).sort((a, b) => b.position.z - a.position.z)[0] || null;
+    return null;
   };
   const enCartas = () => estado.s > S_CARTAS - 0.4 && estado.s < S_CARTAS_FIN + 0.3;
   lz.addEventListener('pointerdown', (e) => { ini = { x: e.clientX, y: e.clientY, ux: e.clientX, t: performance.now(), mov: 0 }; if (enCartas() && !estado.foco) { estado.arrastra = true; estado.giroVel = 0; if (e.pointerType === 'mouse') lz.setPointerCapture(e.pointerId); } });
