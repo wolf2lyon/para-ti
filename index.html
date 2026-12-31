@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5f5a8c">
+<title>Para ti</title>
+<meta property="og:title" content="Para ti">
+<meta property="og:description" content="Tienes una carta.">
+<meta property="og:image" content="https://wolf2lyon.github.io/para-ti/portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="./icono.svg" type="image/svg+xml">
+</head>
+<body class="bloqueado">
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<div id="recorrido" aria-hidden="true"></div>
+
+<div id="carga" role="status"><p id="carga-texto">Juntando nuestras fotos</p><div class="hilo"><i id="carga-hilo"></i></div></div>
+
+<main>
+  <section id="inicio" class="capa"><h1 id="t-titulo"></h1><button id="abrir" class="boton"></button></section>
+  <article id="carta" class="solo-lector" aria-live="polite"></article>
+  <section id="camino" class="capa"><h2 id="t-camino"></h2></section>
+  <section id="cartas" class="capa"><h2 id="t-cartas"></h2><p id="t-ayuda"></p><div id="lista-cartas"></div></section>
+  <section id="final" class="capa"><h2 id="t-final"></h2><div class="acciones"><button id="latir" class="boton"></button><button id="volver" class="enlace">Volver a empezar</button></div></section>
+</main>
+
+<div id="desliza" aria-hidden="true"><span>Desliza</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></svg></div>
+<button id="cerrar" class="redondo" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<button id="sonido" class="redondo" aria-label="Silenciar" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="ondas" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="tacha" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
