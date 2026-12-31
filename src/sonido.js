@@ -1,10 +1,11 @@
 // Mar y cajita de musica generados al vuelo: no hay archivos ni derechos de autor.
-let ctx, salida, reloj, mudo = false;
+let ctx, salida, reloj, mudo = false, cedido = false;
+const volumen = () => (mudo || cedido ? 0 : 0.5);
 export function sonar() {
   if (ctx) return;
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   ctx = new AC(); salida = ctx.createGain(); salida.gain.value = 0; salida.connect(ctx.destination);
-  salida.gain.linearRampToValueAtTime(mudo ? 0 : 0.5, ctx.currentTime + 3);
+  salida.gain.linearRampToValueAtTime(volumen(), ctx.currentTime + 3);
   const n = ctx.createBuffer(1, ctx.sampleRate * 6, ctx.sampleRate), d = n.getChannelData(0); let v = 0;
   for (let i = 0; i < d.length; i++) { v = (v + 0.03 * (Math.random() * 2 - 1)) / 1.03; d[i] = v * 3; }
   for (const [f, vel, g] of [[520, 0.085, 0.2], [900, 0.13, 0.09]]) {
@@ -19,4 +20,7 @@ export function sonar() {
   reloj = setInterval(() => { if (document.hidden) { prox = Math.max(prox, ctx.currentTime + 0.2); return; } while (prox < ctx.currentTime + 0.5) { const a = acordes[Math.floor(paso / 8) % 4], k = paso % 8; if (k === 0 || Math.random() > 0.22) nota(a[orden[k]] + 12, prox, k ? 0.055 : 0.085); prox += 0.46; paso++; } }, 160);
   document.addEventListener('visibilitychange', () => (document.hidden ? ctx.suspend() : ctx.resume()));
 }
-export function alternar() { mudo = !mudo; if (ctx) { salida.gain.cancelScheduledValues(ctx.currentTime); salida.gain.setTargetAtTime(mudo ? 0 : 0.5, ctx.currentTime, 0.2); } return mudo; }
+const ajustar = () => { if (ctx) { salida.gain.cancelScheduledValues(ctx.currentTime); salida.gain.setTargetAtTime(volumen(), ctx.currentTime, 0.25); } };
+export function alternar() { mudo = !mudo; ajustar(); return mudo; }
+// Mientras suena su cancion, el mar se calla.
+export function ceder(si) { if (cedido !== si) { cedido = si; ajustar(); } }

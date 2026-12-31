@@ -91,6 +91,12 @@ export function partir(g, texto, ancho) {
   for (const p of texto.split(' ')) { const t = l ? `${l} ${p}` : p; if (l && g.measureText(t).width > ancho) { r.push(l); l = p; } else l = t; }
   r.push(l); return r;
 }
+// Mismo numero de renglones, pero parejos: sin una palabra suelta al final.
+export function parejo(g, texto, ancho) {
+  const n = partir(g, texto, ancho).length; let r = partir(g, texto, ancho);
+  for (let a = ancho; a > ancho * 0.4; a -= ancho * 0.02) { const t = partir(g, texto, a); if (t.length > n) break; r = t; }
+  return r;
+}
 export function cubrir(g, f, x, y, w, h) {
   const e = Math.max(w / f.w, h / f.h), sw = w / e, sh = h / e, [fx, fy] = f.foco;
   g.drawImage(f.img, THREE.MathUtils.clamp(fx * f.w - sw / 2, 0, f.w - sw), THREE.MathUtils.clamp(fy * f.h - sh / 2, 0, f.h - sh), sw, sh, x, y, w, h);

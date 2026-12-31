@@ -16,7 +16,7 @@ h1 { font-size:clamp(2.7rem,8.5vw,5.6rem); }
 h2 { font-size:clamp(2.1rem,6vw,4.2rem); max-width:14ch; }
 #cartas h2 { max-width:20ch; font-size:clamp(1.9rem,4.6vw,3.2rem); }
 .capa p { margin-top:.6rem; font-size:1.125rem; text-shadow:0 1px 14px rgb(27 18 54 / .8); }
-#final h2 { max-width:none; }
+#final h2 { max-width:none; } #final p { font-size:clamp(1.15rem,2.2vw,1.6rem); margin:-6px 0 4px; }
 #inicio, #final { justify-content:space-between; }
 #final { justify-content:flex-end; gap:18px; }
 .acciones { display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:center; align-items:center; }
@@ -35,6 +35,14 @@ svg path { fill:none; stroke:currentColor; stroke-width:1.900; stroke-linecap:ro
 #desliza { position:fixed; left:50%; bottom:max(14px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:7px 16px 8px 18px; border-radius:20px; background:rgb(74 13 32 / .78); font-size:1.05rem; opacity:0; transition:opacity .6s; pointer-events:none; }
 #desliza.ver { opacity:1; } #desliza svg { animation:baja 1.8s var(--serpentina) infinite; }
 @keyframes baja { 0%{transform:translateY(-4px)} 60%,100%{transform:translateY(3px)} }
+#cancion { justify-content:flex-start; } #cancion h2 { max-width:18ch; font-size:clamp(1.9rem,4.6vw,3.2rem); } #cancion p { max-width:38ch; text-wrap:balance; }
+#cancion .enlace { margin-top:auto; padding:10px 6px; } #cancion.ver a { pointer-events:auto; } a { color:inherit; }
+#tocadisco { --ancho:min(88vw,600px); position:fixed; z-index:4; left:50%; top:53%; width:var(--ancho); height:max(200px,calc(var(--ancho) * .5625)); transform:translate(-50%,-50%); border-radius:16px; background:#6d1730; box-shadow:0 18px 50px rgb(50 10 40 / .5); opacity:0; visibility:hidden; transition:opacity .6s, visibility .6s; }
+#tocadisco.ver { opacity:1; visibility:visible; }
+#pantalla { position:absolute; inset:6px; border-radius:11px; overflow:hidden; background:#000; } #pantalla iframe { width:100%; height:100%; border:0; display:block; }
+#tocadisco.quedo { left:20px; top:auto; bottom:20px; width:252px; height:212px; transform:none; }
+#quitar { position:absolute; top:-16px; right:-16px; width:44px; height:44px; background:#6d1730; opacity:0; visibility:hidden; } #tocadisco.quedo #quitar { opacity:1; visibility:visible; }
+@media (max-width:799px) and (orientation:portrait) { #tocadisco.quedo { left:50%; bottom:max(10px,env(safe-area-inset-bottom)); width:236px; transform:translateX(-50%); } .con-cancion #final { padding-bottom:236px; gap:10px; } .con-cancion #final h2 { font-size:1.8rem; } .con-cancion #cartas h2 { font-size:1.5rem; max-width:none; } .con-cancion #cartas { padding-top:18px; padding-right:64px; padding-left:64px; } .con-cancion #cartas p { display:none; } }
 .solo-lector { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 #lista-cartas button { position:absolute; left:50%; bottom:6vh; transform:translateX(-50%); clip-path:inset(50%); white-space:nowrap; }
 #lista-cartas button:focus-visible { clip-path:none; background:var(--vino); padding:12px 20px; border-radius:22px; }
